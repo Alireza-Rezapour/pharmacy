@@ -1,0 +1,276 @@
+/* Vazirmatn needs internet; without it the browser falls back to Tahoma. */
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap");
+
+:root {
+  --primary: #0f766e;
+  --primary-soft: #e6f4f1;
+  --bg: #f4f7f8;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --font: "Vazirmatn", "Tahoma", "Segoe UI", sans-serif;
+  --kpi-height: 156px; /* change this one value to resize all KPI cards */
+  --nav-top: 4rem; /* how far from the top the sticky menu stops */
+}
+
+/* Font: applied to text elements only, so Streamlit's icon font keeps working. */
+html,
+body,
+.stApp,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp p,
+.stApp li,
+.stApp label,
+.stApp button,
+.stApp input,
+.stApp textarea,
+.stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stCaptionContainer"],
+.stApp [data-baseweb="tab"] {
+  font-family: var(--font);
+  text-align: right;
+}
+
+/* Right-to-left layout. In an RTL row the FIRST column sits on the right,
+   which is how the navigation ends up on the right-hand side. */
+.stApp {
+  direction: rtl;
+  background: var(--bg);
+  color: var(--text);
+}
+.block-container {
+  max-width: 1500px;
+  padding: 2rem 2rem 3rem;
+}
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+/* No Streamlit sidebar at all (navigation is our own right-side panel). */
+[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"] {
+  display: none;
+}
+
+/* Charts and tables keep their own internal left-to-right engine. */
+[data-testid="stPlotlyChart"],
+[data-testid="stDataFrame"] {
+  direction: ltr;
+}
+
+/* ---------- Headings ---------- */
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin: 0;
+  padding: 0;
+}
+.page-header p {
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 2rem 0 0.25rem;
+}
+.section-title::before {
+  content: "";
+  width: 6px;
+  height: 1.3rem;
+  border-radius: 3px;
+  background: var(--primary);
+}
+.section-caption {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- KPI cards (all the same height) ---------- */
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  margin-bottom: 1rem;
+  height: var(--kpi-height);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.kpi-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.kpi-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.kpi-card.warn .kpi-icon {
+  background: #fef3c7;
+}
+.kpi-card.danger .kpi-icon {
+  background: #fee2e2;
+}
+.kpi-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-top: 0.6rem;
+  line-height: 1.3;
+}
+.kpi-unit {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-inline-start: 0.4rem;
+}
+.kpi-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+  line-height: 1.5;
+  /* show at most 2 lines, then cut off with "…" */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Right-side navigation (sticky) ---------- */
+/* The whole COLUMN that holds the menu is sticky. align-self keeps it from
+   stretching to the full page height, which is what lets it "float". */
+[data-testid="stColumn"]:has(.st-key-nav),
+[data-testid="column"]:has(.st-key-nav) {
+  position: sticky;
+  top: var(--nav-top);
+  align-self: flex-start;
+  height: fit-content;
+  z-index: 5;
+}
+
+.st-key-nav {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem 0.75rem;
+  /* on short screens the menu scrolls inside itself instead of being cut off */
+  max-height: calc(100vh - var(--nav-top) - 1.5rem);
+  overflow-y: auto;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand .logo {
+  font-size: 1.7rem;
+}
+.nav-brand strong {
+  display: block;
+  font-size: 1rem;
+}
+.nav-brand small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.st-key-nav .stButton,
+.st-key-nav .stButton > button {
+  width: 100%;
+}
+.st-key-nav button {
+  justify-content: flex-start;
+  text-align: right;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-weight: 500;
+}
+.st-key-nav button p {
+  margin: 0;
+  color: inherit;
+  text-align: right;
+}
+
+/* inactive item */
+.st-key-nav [data-testid="stBaseButton-secondary"] {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #334155;
+}
+.st-key-nav [data-testid="stBaseButton-secondary"]:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #cce7e2;
+}
+/* active item */
+.st-key-nav [data-testid="stBaseButton-primary"] {
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+}
+/* "به‌زودی" badge on future sections */
+.st-key-nav [class*="st-key-navfuture_"] button p::after {
+  content: "به‌زودی";
+  font-size: 0.68rem;
+  margin-inline-start: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+.stTabs [data-baseweb="tab"] {
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+/* Below 640px Streamlit stacks the columns, so the menu goes back to being a
+   normal block above the content (a sticky menu there would cover the page). */
+@media (max-width: 640px) {
+  [data-testid="stColumn"]:has(.st-key-nav),
+  [data-testid="column"]:has(.st-key-nav) {
+    position: static;
+  }
+  .st-key-nav {
+    max-height: none;
+    overflow-y: visible;
+  }
+  .block-container {
+    padding: 1rem 0.75rem 2rem;
+  }
+  .kpi-value {
+    font-size: 1.3rem;
+  }
+  .page-header h1 {
+    font-size: 1.35rem;
+  }
+}
